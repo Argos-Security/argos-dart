@@ -1,0 +1,17 @@
+name: argos_dart_todo
+description: Argos Dart SDK demo — Shelf-based Todo app with security middleware.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  shelf: ^1.4.0
+  shelf_router: ^1.1.0
+  shelf_static: ^1.1.0
+  argos_sdk:
+    path: ../
+
+dev_dependencies:
+  lints: ^3.0.0
