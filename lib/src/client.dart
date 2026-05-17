@@ -11,6 +11,7 @@ import 'core/retry_calculator.dart';
 import 'core/blocklist_cache.dart';
 import 'core/event_queue.dart';
 import 'models/event.dart';
+import 'validation/spec_validator.dart';
 
 class ArgosClient {
   final ArgosConfig config;
@@ -19,6 +20,7 @@ class ArgosClient {
   late final RetryCalculator _retry;
   late final BlocklistCache _blocklistCache;
   late final EventQueue _queue;
+  late final SpecValidator specValidator;
   final http.Client _httpClient;
 
   ArgosClient(this.config, {http.Client? httpClient})
@@ -35,8 +37,11 @@ class ArgosClient {
     );
     _blocklistCache = BlocklistCache(ttl: config.blocklistCacheTtl);
     _queue = EventQueue(this, maxSize: config.queueSize, flushInterval: config.flushInterval);
+    specValidator = SpecValidator(config.baseUrl, config.apiKey, httpClient: _httpClient);
     _queue.start();
     _initializeAsync();
+    // Eagerly load the spec in the background; failures are swallowed.
+    unawaited(specValidator.initialize());
   }
 
   // ── Public API ─────────────────────────────────────────────────────────────
@@ -48,6 +53,7 @@ class ArgosClient {
     if (_circuitBreaker.isOpen) throw const ArgosCircuitOpenError('Circuit is open');
 
     final meta = _normalizeMetadata(payload, metadata);
+    await _validateSpecLocally(payload, meta);
     final response = await _rawRequest('POST', '/api/v1/ingest', {
       'payload': payload,
       'metadata': meta,
@@ -66,10 +72,11 @@ class ArgosClient {
   ]) async {
     if (_circuitBreaker.isOpen) throw const ArgosCircuitOpenError('Circuit is open');
 
-    final events = payloads.asMap().entries.map((e) {
+    final events = await Future.wait(payloads.asMap().entries.map((e) async {
       final meta = _normalizeMetadata(e.value, metadatas?[e.key]);
+      await _validateSpecLocally(e.value, meta);
       return {'payload': e.value, 'metadata': meta};
-    }).toList();
+    }));
 
     final response = await _rawRequest('POST', '/api/v1/ingest/batch', {'events': events});
 
@@ -374,5 +381,39 @@ class ArgosClient {
         }
       } catch (_) {}
     });
+  }
+
+  Future<void> _validateSpecLocally(
+    Map<String, dynamic> payload,
+    Map<String, dynamic> meta,
+  ) async {
+    try {
+      final event = payload['event'] as Map<String, dynamic>?;
+      final method = event?['method'] as String?;
+      final path = event?['path'] as String?;
+      if (method == null || path == null) return;
+
+      final data = payload['data'] as Map<String, dynamic>?;
+      final headers = (data?['headers'] as Map?)?.cast<String, dynamic>().map(
+            (k, v) => MapEntry(k, v?.toString() ?? ''),
+          ) ?? <String, String>{};
+      final query = (data?['query'] as Map?)?.cast<String, dynamic>().map(
+            (k, v) => MapEntry(k, v?.toString() ?? ''),
+          ) ?? <String, String>{};
+      final body = data?['body'] as String?;
+
+      final result = await specValidator.validate(
+        method: method,
+        path: path,
+        headers: headers,
+        query: query,
+        body: body,
+      );
+      if (result != null) {
+        meta['sdk_validation'] = jsonEncode(result.toJson());
+      }
+    } catch (_) {
+      // Fail open
+    }
   }
 }

@@ -101,6 +101,34 @@ Future<Response> _unblockOne(Request request, String entryId) async {
   }
 }
 
+Future<Response> _specStatus(Request request) async {
+  final sv = _argos.specValidator;
+  return _jsonResponse({
+    'loaded': sv.isLoaded,
+    'last_fetch': sv.lastFetch?.toUtc().toIso8601String(),
+    'ttl_seconds': sv.ttl.inSeconds,
+    'path_count': sv.pathCount,
+  });
+}
+
+Future<Response> _specValidateAdmin(Request request) async {
+  Map<String, dynamic> body;
+  try {
+    body = jsonDecode(await request.readAsString()) as Map<String, dynamic>;
+  } catch (_) {
+    return _jsonResponse({'error': 'invalid_json'}, 400);
+  }
+  final method = (body['method'] ?? 'GET') as String;
+  final path = (body['path'] ?? '/') as String;
+  final bodyStr = body['body'] as String?;
+  final result = await _argos.specValidator.validate(
+    method: method,
+    path: path,
+    body: bodyStr,
+  );
+  return _jsonResponse(result?.toJson() ?? {'skipped': true, 'reason': 'spec not loaded'});
+}
+
 Future<Response> _unblockAll(Request request) async {
   final entries = await _argos.listBlocklist();
   final list = entries is List
@@ -130,7 +158,9 @@ void main() async {
     ..delete('/api/todos/<id>', _deleteTodo)
     ..get('/api/argos/blocklist', _listBlocklist)
     ..delete('/api/argos/blocklist', _unblockAll)
-    ..delete('/api/argos/blocklist/<id>', _unblockOne);
+    ..delete('/api/argos/blocklist/<id>', _unblockOne)
+    ..get('/api/argos/spec-status', _specStatus)
+    ..post('/api/argos/validate', _specValidateAdmin);
 
   final staticHandler = createStaticHandler(
     'public/static',

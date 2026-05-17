@@ -135,12 +135,16 @@ void main() {
     test('returns cached result without HTTP call on second check', () async {
       var calls = 0;
       final client = _makeClient(MockClient((req) async {
-        calls++;
-        return http.Response(
-          jsonEncode({'blocked': true, 'reason': 'banned'}),
-          200,
-          headers: {'content-type': 'application/json'},
-        );
+        // Only count blocklist-check requests; spec validator hits a different path.
+        if (req.url.path.contains('/admin/blocklist/ip/check')) {
+          calls++;
+          return http.Response(
+            jsonEncode({'blocked': true, 'reason': 'banned'}),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        return http.Response('', 404);
       }));
 
       await client.isBlocked('1.2.3.4');
