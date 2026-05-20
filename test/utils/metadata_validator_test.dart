@@ -1,6 +1,6 @@
 import 'package:test/test.dart';
-import 'package:argos_sdk/src/utils/metadata_validator.dart';
-import 'package:argos_sdk/src/errors.dart';
+import 'package:argos_sdk/src/domain/validation/metadata_validator.dart';
+import 'package:argos_sdk/src/domain/errors/errors.dart';
 
 void main() {
   group('validateMetadata', () {

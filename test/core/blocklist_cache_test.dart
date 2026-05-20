@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:argos_sdk/src/core/blocklist_cache.dart';
+import 'package:argos_sdk/src/domain/caching/blocklist_cache.dart';
 
 void main() {
   group('BlocklistCache', () {

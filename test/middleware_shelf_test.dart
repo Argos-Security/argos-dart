@@ -5,8 +5,8 @@ import 'package:http/testing.dart';
 import 'package:shelf/shelf.dart';
 import 'package:test/test.dart';
 
-import 'package:argos_sdk/src/client.dart';
-import 'package:argos_sdk/src/config.dart';
+import 'package:argos_sdk/src/composition/argos_client.dart';
+import 'package:argos_sdk/src/domain/configuration/argos_config.dart';
 import 'package:argos_sdk/src/middleware/shelf_middleware.dart';
 
 ArgosClient _allowClient() => ArgosClient(

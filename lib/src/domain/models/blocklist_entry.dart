@@ -25,4 +25,7 @@ class BlocklistEntry {
             ? DateTime.tryParse(json['created_at'].toString())
             : null,
       );
+
+  bool get isIp   => type == 'ip';
+  bool get isUser => type == 'user';
 }

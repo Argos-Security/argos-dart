@@ -1,4 +1,4 @@
-import '../errors.dart';
+import '../errors/errors.dart';
 
 final _uuidRegex = RegExp(
   r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
@@ -13,6 +13,8 @@ final _rfc3339Regex = RegExp(
   r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$',
 );
 
+/// Validates outbound metadata before it's sent to `/api/v1/ingest`.
+/// Throws [ArgosValidationError] on any failure.
 void validateMetadata(Map<String, dynamic> metadata) {
   final errors = <String>[];
 
@@ -32,15 +34,14 @@ void validateMetadata(Map<String, dynamic> metadata) {
 
   final ip = metadata['client_ip'];
   if (ip != null && ip.toString().isNotEmpty) {
-    final ipStr = ip.toString();
-    if (!_isValidIp(ipStr)) {
+    if (!_isValidIp(ip.toString())) {
       errors.add('client_ip: must be a valid IP address');
     }
   }
 
-  final timestamp = metadata['timestamp'];
-  if (timestamp != null && timestamp.toString().isNotEmpty) {
-    if (!_rfc3339Regex.hasMatch(timestamp.toString())) {
+  final ts = metadata['timestamp'];
+  if (ts != null && ts.toString().isNotEmpty) {
+    if (!_rfc3339Regex.hasMatch(ts.toString())) {
       errors.add('timestamp: must be RFC3339 format');
     }
   }
@@ -50,8 +51,8 @@ void validateMetadata(Map<String, dynamic> metadata) {
     errors.add('userAgent: exceeds 1024 characters');
   }
 
-  final sessionId = metadata['sessionID'];
-  if (sessionId != null && sessionId.toString().length > 256) {
+  final sid = metadata['sessionID'];
+  if (sid != null && sid.toString().length > 256) {
     errors.add('sessionID: exceeds 256 characters');
   }
 
@@ -69,6 +70,5 @@ bool _isValidIp(String ip) {
     }
     return true;
   }
-  // Accept IPv6 as anything with colons
   return ip.contains(':');
 }

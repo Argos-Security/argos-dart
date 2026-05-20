@@ -16,8 +16,8 @@
 
 import 'dart:convert';
 
-import '../client.dart';
-import '../utils/payload_builder.dart';
+import '../composition/argos_client.dart';
+import '../domain/events/payload_builder.dart';
 import 'shelf_middleware.dart' show MiddlewareMode;
 
 /// A Conduit middleware controller that intercepts every request through Argos.
@@ -66,9 +66,9 @@ class ArgosConduitMiddleware {
     if (checkBlocklist) {
       final status =
           await client.checkAccess(ip: clientIp, userId: userId);
-      if (status['blocked'] == true) {
+      if (status.blocked) {
         return _blockPayload(
-            status['block_reason'] as String? ?? 'blocked by Argos');
+            status.blockReason ?? 'blocked by Argos');
       }
     }
 

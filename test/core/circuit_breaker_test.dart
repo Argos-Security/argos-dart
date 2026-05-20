@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:argos_sdk/src/core/circuit_breaker.dart';
+import 'package:argos_sdk/src/domain/resilience/circuit_breaker.dart';
 
 void main() {
   group('CircuitBreaker', () {

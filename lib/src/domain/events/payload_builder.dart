@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+/// Constructs the `{payload, metadata}` packet that every framework
+/// middleware ships to `/api/v1/ingest`. Pure — does not call HTTP.
 Map<String, dynamic> buildPacket({
   required String method,
   required String path,
@@ -38,19 +40,12 @@ Map<String, dynamic> buildPacket({
 
   if (body != null && body.isNotEmpty) {
     data['body'] = body;
-    final contentType = headers['Content-Type'] ?? '';
-    if (contentType.contains('application/json')) {
+    if ((headers['Content-Type'] ?? '').contains('application/json')) {
       try {
         data['json'] = jsonDecode(body);
       } catch (_) {}
     }
   }
-
-  final payload = <String, dynamic>{
-    'event': event,
-    'actor': actor,
-    'data': data,
-  };
 
   final metadata = <String, dynamic>{
     'source': source,
@@ -60,5 +55,8 @@ Map<String, dynamic> buildPacket({
   };
   if (environmentId != null) metadata['env_id'] = environmentId;
 
-  return {'payload': payload, 'metadata': metadata};
+  return {
+    'payload': {'event': event, 'actor': actor, 'data': data},
+    'metadata': metadata,
+  };
 }

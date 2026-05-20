@@ -1,3 +1,5 @@
+import 'verdict.dart';
+
 class ArgosEvent {
   final String? id;
   final String? eventId;
@@ -35,7 +37,7 @@ class ArgosEvent {
     return (raw ?? '').toUpperCase();
   }
 
-  bool get isBlocked => verdict == 'BLOCK';
+  bool get isBlocked => Verdict.isBlock(verdict);
 
   Map<String, dynamic> get json => {
         if (id != null) 'id': id,

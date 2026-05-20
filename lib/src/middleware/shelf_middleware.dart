@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:shelf/shelf.dart';
 
-import '../client.dart';
-import '../utils/payload_builder.dart';
+import '../composition/argos_client.dart';
+import '../domain/events/payload_builder.dart';
 
 enum MiddlewareMode { sync, async_ }
 
@@ -33,9 +33,9 @@ Middleware createShelfMiddleware(
         if (checkBlocklist) {
           final status =
               await client.checkAccess(ip: clientIp, userId: userId);
-          if (status['blocked'] == true) {
+          if (status.blocked) {
             return _blockedResponse(
-                status['block_reason'] as String? ?? 'blocked by Argos');
+                status.blockReason ?? 'blocked by Argos');
           }
         }
 

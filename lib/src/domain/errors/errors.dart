@@ -9,7 +9,6 @@ class ArgosError implements Exception {
 class ArgosHttpError extends ArgosError {
   final int statusCode;
   final String body;
-
   ArgosHttpError(super.message, this.statusCode, this.body);
 
   @override
@@ -22,7 +21,6 @@ class ArgosAuthenticationError extends ArgosHttpError {
 
 class ArgosRateLimitError extends ArgosHttpError {
   final Duration? retryAfter;
-
   ArgosRateLimitError(super.message, super.statusCode, super.body, this.retryAfter);
 }
 

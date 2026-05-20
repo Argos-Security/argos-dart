@@ -22,6 +22,8 @@ class ArgosConfig {
   final Duration retryMaxDelay;
   final bool retryJitter;
 
+  final Duration specCacheTtl;
+
   ArgosConfig({
     required this.apiKey,
     this.baseUrl = 'https://api.argossecops.com',
@@ -38,5 +40,6 @@ class ArgosConfig {
     this.retryBaseDelay = const Duration(milliseconds: 500),
     this.retryMaxDelay = const Duration(seconds: 30),
     this.retryJitter = true,
+    this.specCacheTtl = const Duration(hours: 1),
   });
 }

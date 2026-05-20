@@ -13,7 +13,7 @@
 
 import 'package:shelf/shelf.dart';
 
-import '../client.dart';
+import '../composition/argos_client.dart';
 import 'shelf_middleware.dart';
 
 export 'shelf_middleware.dart' show MiddlewareMode, createShelfMiddleware;

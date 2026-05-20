@@ -17,8 +17,8 @@
 
 import 'dart:async';
 
-import '../client.dart';
-import '../utils/payload_builder.dart';
+import '../composition/argos_client.dart';
+import '../domain/events/payload_builder.dart';
 import 'shelf_middleware.dart' show MiddlewareMode;
 
 typedef AppwriteHandler = Future<dynamic> Function(dynamic req, dynamic res);
@@ -62,9 +62,9 @@ AppwriteHandler wrapAppwriteHandler(
       try {
         final status =
             await client.checkAccess(ip: clientIp, userId: userId);
-        if (status['blocked'] == true) {
+        if (status.blocked) {
           return res.json(
-            {'error': 'blocked', 'reason': status['block_reason'] ?? 'blocked by Argos'},
+            {'error': 'blocked', 'reason': status.blockReason ?? 'blocked by Argos'},
             403,
           );
         }

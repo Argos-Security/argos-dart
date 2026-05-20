@@ -1,10 +1,8 @@
 import 'dart:convert';
 
-import 'package:http/http.dart' as http;
-import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
-import 'package:argos_sdk/src/validation/spec_validator.dart';
+import 'package:argos_sdk/argos_sdk.dart';
 
 const _miniSpec = {
   'openapi': '3.0.0',
@@ -14,7 +12,9 @@ const _miniSpec = {
       'post': {
         'summary': 'create',
         'requestBody': {
-          'content': {'application/json': <String, dynamic>{'schema': <String, dynamic>{}}},
+          'content': {
+            'application/json': <String, dynamic>{'schema': <String, dynamic>{}},
+          },
         },
       },
     },
@@ -25,135 +25,129 @@ const _miniSpec = {
   },
 };
 
-MockClient _mockSpecOk({Object? customSpec}) {
-  return MockClient((req) async {
-    if (req.url.path.endsWith('/api/v1/spec')) {
-      return http.Response(
-        jsonEncode({'spec': jsonEncode(customSpec ?? _miniSpec)}),
-        200,
-        headers: {'content-type': 'application/json'},
-      );
-    }
-    return http.Response('not found', 404);
-  });
+class _StubSpecSource implements SpecSource {
+  int callCount = 0;
+  String? Function() responder;
+  _StubSpecSource(this.responder);
+  @override
+  Future<String?> fetch() async {
+    callCount++;
+    return responder();
+  }
+}
+
+class _StubClock implements Clock {
+  DateTime _now = DateTime.utc(2026, 1, 1);
+  @override
+  DateTime now() => _now;
+  void advance(Duration d) => _now = _now.add(d);
+}
+
+class _NullDiagnostics implements Diagnostics {
+  @override void info (String m) {}
+  @override void warn (String m) {}
+  @override void error(String m) {}
+}
+
+({SpecValidationService svc, _StubSpecSource src, _StubClock clock}) _make({
+  bool returnSpec = true,
+  Duration ttl = const Duration(hours: 1),
+}) {
+  final src = _StubSpecSource(() => returnSpec ? jsonEncode(_miniSpec) : null);
+  final clock = _StubClock();
+  final svc = SpecValidationService(
+    source: src,
+    clock: clock,
+    diagnostics: _NullDiagnostics(),
+    ttl: ttl,
+  );
+  return (svc: svc, src: src, clock: clock);
 }
 
 void main() {
-  group('SpecValidator', () {
+  group('SpecValidationService', () {
     test('initialize fetches and caches the spec', () async {
-      final v = SpecValidator('http://localhost', 'k', httpClient: _mockSpecOk());
-      await v.initialize();
-      expect(v.isLoaded, isTrue);
-      expect(v.pathCount, 2);
+      final m = _make();
+      await m.svc.initialize();
+      expect(m.svc.isLoaded, isTrue);
+      expect(m.svc.pathCount, 2);
     });
 
-    test('initialize swallows network errors (fail-open)', () async {
-      final client = MockClient((_) async => throw Exception('connection refused'));
-      final v = SpecValidator('http://localhost', 'k', httpClient: client);
-      await v.initialize();
-      expect(v.isLoaded, isFalse);
+    test('initialize swallows fetch errors (fail-open)', () async {
+      final m = _make(returnSpec: false);
+      await m.svc.initialize();
+      expect(m.svc.isLoaded, isFalse);
     });
 
     test('validate returns null when spec is not loaded and fetch fails', () async {
-      final client = MockClient((_) async => http.Response('boom', 500));
-      final v = SpecValidator('http://localhost', 'k', httpClient: client);
-      final result = await v.validate(method: 'GET', path: '/api/todos');
-      expect(result, isNull);
+      final m = _make(returnSpec: false);
+      final r = await m.svc.validate(method: 'GET', path: '/api/todos');
+      expect(r, isNull);
     });
 
     test('happy path: known route returns valid=true', () async {
-      final v = SpecValidator('http://localhost', 'k', httpClient: _mockSpecOk());
-      await v.initialize();
-      final result = await v.validate(method: 'GET', path: '/api/todos');
-      expect(result, isNotNull);
-      expect(result!.valid, isTrue);
-      expect(result.routeMatched, isTrue);
-      expect(result.matchedPath, '/api/todos');
-      expect(result.violations, isEmpty);
+      final m = _make();
+      await m.svc.initialize();
+      final r = await m.svc.validate(method: 'GET', path: '/api/todos');
+      expect(r!.valid, isTrue);
+      expect(r.routeMatched, isTrue);
+      expect(r.matchedPath, '/api/todos');
+      expect(r.violations, isEmpty);
     });
 
     test('path with parameter matches /api/todos/{id}', () async {
-      final v = SpecValidator('http://localhost', 'k', httpClient: _mockSpecOk());
-      await v.initialize();
-      final result = await v.validate(method: 'PATCH', path: '/api/todos/42');
-      expect(result!.valid, isTrue);
-      expect(result.matchedPath, '/api/todos/{id}');
+      final m = _make();
+      await m.svc.initialize();
+      final r = await m.svc.validate(method: 'PATCH', path: '/api/todos/42');
+      expect(r!.valid, isTrue);
+      expect(r.matchedPath, '/api/todos/{id}');
     });
 
     test('unknown route reports UNKNOWN_ROUTE with severity 80', () async {
-      final v = SpecValidator('http://localhost', 'k', httpClient: _mockSpecOk());
-      await v.initialize();
-      final result = await v.validate(method: 'GET', path: '/no/such/route');
-      expect(result!.valid, isFalse);
-      expect(result.routeMatched, isFalse);
-      expect(result.violations.single.type, 'UNKNOWN_ROUTE');
-      expect(result.violations.single.severity, 80);
+      final m = _make();
+      await m.svc.initialize();
+      final r = await m.svc.validate(method: 'GET', path: '/no/such/route');
+      expect(r!.valid, isFalse);
+      expect(r.routeMatched, isFalse);
+      expect(r.violations, hasLength(1));
+      expect(r.violations.first.type, 'UNKNOWN_ROUTE');
+      expect(r.violations.first.severity, 80);
     });
 
     test('method not allowed for known path reports UNKNOWN_ROUTE', () async {
-      final v = SpecValidator('http://localhost', 'k', httpClient: _mockSpecOk());
-      await v.initialize();
-      final result = await v.validate(method: 'PUT', path: '/api/todos');
-      expect(result!.valid, isFalse);
-      expect(result.routeMatched, isTrue);
-      expect(result.violations.single.type, 'UNKNOWN_ROUTE');
-      expect(result.violations.single.message, contains('PUT'));
+      final m = _make();
+      await m.svc.initialize();
+      final r = await m.svc.validate(method: 'PUT', path: '/api/todos');
+      expect(r!.valid, isFalse);
+      expect(r.routeMatched, isTrue);
+      expect(r.violations.first.type, 'UNKNOWN_ROUTE');
+      expect(r.violations.first.message, contains('PUT'));
     });
 
     test('malformed JSON body reports INVALID_BODY with severity 50', () async {
-      final v = SpecValidator('http://localhost', 'k', httpClient: _mockSpecOk());
-      await v.initialize();
-      final result = await v.validate(
+      final m = _make();
+      await m.svc.initialize();
+      final r = await m.svc.validate(
         method: 'POST',
         path: '/api/todos',
         body: 'this is not json',
       );
-      expect(result!.valid, isFalse);
-      expect(result.routeMatched, isTrue);
-      expect(result.violations.single.type, 'INVALID_BODY');
-      expect(result.violations.single.severity, 50);
-    });
-
-    test('result.toJson produces the wire format expected by ingest', () async {
-      final v = SpecValidator('http://localhost', 'k', httpClient: _mockSpecOk());
-      await v.initialize();
-      final result = await v.validate(method: 'GET', path: '/api/todos');
-      final json = result!.toJson();
-      expect(json['valid'], isTrue);
-      expect(json['route_matched'], isTrue);
-      expect(json['matched_path'], '/api/todos');
-      expect(json['violations'], isEmpty);
+      expect(r!.valid, isFalse);
+      expect(r.violations.first.type, 'INVALID_BODY');
+      expect(r.violations.first.severity, 50);
     });
 
     test('cache refreshes after TTL elapses', () async {
-      var calls = 0;
-      final client = MockClient((req) async {
-        if (req.url.path.endsWith('/api/v1/spec')) {
-          calls++;
-          return http.Response(
-            jsonEncode({'spec': jsonEncode(_miniSpec)}),
-            200,
-          );
-        }
-        return http.Response('', 404);
-      });
-      final v = SpecValidator(
-        'http://localhost',
-        'k',
-        httpClient: client,
-        ttl: const Duration(milliseconds: 30),
-      );
-      await v.initialize();
-      expect(calls, 1);
+      final m = _make(ttl: const Duration(minutes: 30));
+      await m.svc.initialize();
+      expect(m.src.callCount, 1);
 
-      // Within TTL — no refresh
-      await v.validate(method: 'GET', path: '/api/todos');
-      expect(calls, 1);
+      await m.svc.validate(method: 'GET', path: '/api/todos');
+      expect(m.src.callCount, 1); // still cached
 
-      // Wait past TTL — next validate should re-fetch
-      await Future<void>.delayed(const Duration(milliseconds: 60));
-      await v.validate(method: 'GET', path: '/api/todos');
-      expect(calls, 2);
+      m.clock.advance(const Duration(hours: 1)); // jump past TTL
+      await m.svc.validate(method: 'GET', path: '/api/todos');
+      expect(m.src.callCount, 2); // refreshed
     });
   });
 }

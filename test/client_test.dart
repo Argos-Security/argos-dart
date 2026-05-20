@@ -4,9 +4,9 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
-import 'package:argos_sdk/src/client.dart';
-import 'package:argos_sdk/src/config.dart';
-import 'package:argos_sdk/src/errors.dart';
+import 'package:argos_sdk/src/composition/argos_client.dart';
+import 'package:argos_sdk/src/domain/configuration/argos_config.dart';
+import 'package:argos_sdk/src/domain/errors/errors.dart';
 
 const _payload = <String, dynamic>{'event': <String, dynamic>{}, 'actor': <String, dynamic>{}, 'data': <String, dynamic>{}};
 
