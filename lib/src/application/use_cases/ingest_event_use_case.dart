@@ -46,12 +46,13 @@ class IngestEventUseCase {
       metadata,
       environmentId: _config.environmentId,
     );
-    await _attachSpecValidation(payload, meta);
+    final normalized = EventNormalizer.normalizePayload(payload, metadata: meta);
+    await _attachSpecValidation(normalized, meta);
 
     final res = await _transport.send(TransportRequest(
       'POST',
       '/api/v1/ingest',
-      body: {'payload': payload, 'metadata': meta},
+      body: {'payload': normalized, 'metadata': meta},
     ));
 
     final parsed = ResponseInterpreter.interpretIngest(res);

@@ -25,7 +25,8 @@ class IngestBatchUseCase {
         metadatas != null && e.key < metadatas.length ? metadatas[e.key] : null,
         environmentId: _config.environmentId,
       );
-      return {'payload': e.value, 'metadata': m};
+      final normalized = EventNormalizer.normalizePayload(e.value, metadata: m);
+      return {'payload': normalized, 'metadata': m};
     }).toList();
 
     final res = await _transport.send(TransportRequest(

@@ -117,7 +117,7 @@ Future<void> argosCheckSession(
       );
       if (event.isBlocked) {
         throw ArgosBlockedException(
-            event.decision?['reason'] as String? ?? 'Blocked by Argos');
+            event.blockReason ?? 'Blocked by Argos');
       }
     } on ArgosBlockedException {
       rethrow;

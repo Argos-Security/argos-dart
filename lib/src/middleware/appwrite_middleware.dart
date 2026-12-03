@@ -95,7 +95,7 @@ AppwriteHandler wrapAppwriteHandler(
             {
               'error': 'blocked',
               'reason':
-                  event.decision?['reason'] ?? 'Blocked by Argos',
+                  event.blockReason ?? 'Blocked by Argos',
             },
             403,
           );

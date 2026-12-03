@@ -100,12 +100,12 @@ FutureOr<dynamic> Function(HttpRequest req, HttpResponse res) createAlfredMiddle
       try {
         final event = await client.ingest(payload, metadata);
         if (event.isBlocked) {
-          final reason = (event.decision?['reason'] as String?) ??
+          final reason = event.blockReason ??
               'Request blocked by Argos security policy';
           await _sendBlocked(res, reason);
           return null;
         }
-        _setVerdictHeaders(res, event.verdict, event.decision?['reason'] as String?);
+        _setVerdictHeaders(res, event.verdict, event.blockReason);
       } catch (_) {
         // Fail open — never let an Argos error break the host app.
       }

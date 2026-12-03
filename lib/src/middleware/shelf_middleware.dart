@@ -74,7 +74,7 @@ Middleware createShelfMiddleware(
             );
             argosEvent = event.toJson();
             if (event.isBlocked) {
-              final reason = (event.decision?['reason'] as String?) ??
+              final reason = event.blockReason ??
                   'Request blocked by Argos security policy';
               return _blockedResponse(reason);
             }

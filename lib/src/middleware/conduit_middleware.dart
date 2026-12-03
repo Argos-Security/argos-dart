@@ -102,7 +102,7 @@ class ArgosConduitMiddleware {
         );
         if (event.isBlocked) {
           return _blockPayload(
-            event.decision?['reason'] as String? ?? 'Blocked by Argos',
+            event.blockReason ?? 'Blocked by Argos',
           );
         }
       } catch (_) {}
