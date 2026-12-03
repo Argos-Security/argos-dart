@@ -1,12 +1,44 @@
-name: Publish to pub.dev
+name: Release
 
+# Tag-only. There is no pull_request trigger, so a PR can never publish.
 on:
   push:
     tags: [ 'v*' ]
-  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
+  verify:
+    name: Verify before publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test
+      - name: Tag must match pubspec version
+        run: |
+          version=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          test "v$version" = "${GITHUB_REF_NAME}" || {
+            echo "Tag ${GITHUB_REF_NAME} does not match pubspec version $version"; exit 1;
+          }
+
   publish:
+    name: Publish to pub.dev
+    needs: verify
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
     permissions:
       id-token: write
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Publish (OIDC, tag builds only)
+        run: dart pub publish --force
