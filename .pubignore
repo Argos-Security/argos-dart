@@ -3,3 +3,6 @@
 todo/
 test-apps/
 tool/
+# Pub requires singular directory names; docs/ stays at the repo root for the
+# GitHub documentation set and is not shipped in the archive.
+docs/
