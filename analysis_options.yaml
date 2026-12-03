@@ -2,7 +2,13 @@ include: package:lints/recommended.yaml
 
 analyzer:
   exclude:
+    # `example/`, `todo/` and `test-apps/` are independent packages with
+    # their own pubspec.yaml and package_config. They are analysed by the
+    # dedicated CI jobs after `dart pub get` in their own directory, so the
+    # root package must not try to resolve their imports.
     - example/**
+    - todo/**
+    - test-apps/**
   language:
     strict-casts: true
     strict-inference: true
