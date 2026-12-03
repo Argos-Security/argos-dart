@@ -89,7 +89,7 @@ Future<Response> _deleteTodo(Request request, String id) async {
 
 Future<Response> _listBlocklist(Request request) async {
   final entries = await _argos.listBlocklist();
-  return _jsonResponse(entries);
+  return _jsonResponse(entries.map((e) => e.toJson()).toList());
 }
 
 Future<Response> _unblockOne(Request request, String entryId) async {
@@ -131,14 +131,10 @@ Future<Response> _specValidateAdmin(Request request) async {
 
 Future<Response> _unblockAll(Request request) async {
   final entries = await _argos.listBlocklist();
-  final list = entries is List
-      ? entries
-      : (entries is Map ? (entries['data'] ?? entries['entries'] ?? entries['blocklist'] ?? <dynamic>[]) as List : <dynamic>[]);
 
   final unblocked = <String>[];
-  for (final entry in list) {
-    if (entry is! Map) continue;
-    final id = (entry['id'] ?? entry['_id'])?.toString();
+  for (final entry in entries) {
+    final id = entry.id;
     if (id == null) continue;
     try {
       await _argos.unblock(id);
