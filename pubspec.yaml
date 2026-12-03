@@ -1,8 +1,10 @@
 name: argos_sdk
-version: 1.0.0
+version: 1.0.1
 description: >
-  Argos Security SDK for Dart — HTTP monitoring and threat detection middleware
-  for Shelf, Dart Frog, Conduit, Alfred, Serverpod, Appwrite, and Firebase Functions.
+  Argos Security SDK for Dart: HTTP monitoring and threat detection middleware
+  for Shelf, Dart Frog, Conduit, Alfred, Serverpod, Appwrite, and Firebase
+  Functions.
+homepage: https://www.argossecops.com/docs
 repository: https://github.com/Argos-Security/argos-dart
 issue_tracker: https://github.com/Argos-Security/argos-dart/issues
 

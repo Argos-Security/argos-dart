@@ -1,3 +1,10 @@
+## [1.0.1]
+
+### Changed
+
+- Public documentation homepage and consistent naming. No runtime behaviour
+  changes.
+
 # Changelog
 
 All notable changes to `argos_sdk` are documented here. This project follows
