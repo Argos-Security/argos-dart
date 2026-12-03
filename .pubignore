@@ -1,0 +1,5 @@
+# Nested demo/test packages and CI fixtures are not part of the published SDK.
+.github/
+todo/
+test-apps/
+tool/
