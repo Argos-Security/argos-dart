@@ -10,11 +10,12 @@ import 'package:shelf_static/shelf_static.dart';
 
 // ── Argos configuration ─────────────────────────────────────────────────────
 
-final _apiKey = Platform.environment['ARGOS_API_KEY'] ??
-    'argus_env_f52569707c0778c53a85203022e59a95';
+final _apiKey = Platform.environment['ARGOS_API_KEY'] ?? 'demo-key';
 
 final _argos = ArgosClient(ArgosConfig(
   apiKey: _apiKey,
+  baseUrl: Platform.environment['ARGOS_BASE_URL'] ??
+      'https://api.argossecops.com',
   autoBlockOnBlock: true,
 ));
 
@@ -187,7 +188,7 @@ void main() async {
   // ignore: avoid_print
   print('🛡️  Argos-protected Todo server on http://localhost:${server.port}');
   // ignore: avoid_print
-  print('   API key: ${_apiKey.substring(0, 12)}…');
+  print('   API key: ${_apiKey.length > 12 ? '${_apiKey.substring(0, 12)}…' : _apiKey}');
 
   ProcessSignal.sigint.watch().listen((_) async {
     // ignore: avoid_print
