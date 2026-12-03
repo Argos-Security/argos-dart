@@ -32,12 +32,15 @@ Future<void> main(List<String> args) async {
   stdout.writeln('mock Argos gateway on http://127.0.0.1:${server.port}');
 
   await for (final req in server) {
+    final label = '${req.method} ${req.uri.path}';
     try {
       await _handle(req);
+      stdout.writeln('$label -> ${req.response.statusCode}');
     } catch (e) {
       req.response.statusCode = 500;
       req.response.write(jsonEncode({'error': e.toString()}));
       await req.response.close();
+      stdout.writeln('$label -> 500 ($e)');
     }
   }
 }

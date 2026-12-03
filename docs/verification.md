@@ -14,6 +14,14 @@ CI (`.github/workflows/ci.yml`) runs `dart analyze` and `dart test` on Dart
 validates package metadata with `dart pub publish --dry-run` (which never
 publishes); and boots the demo for a smoke test.
 
+The `Integration · Shelf demo` job runs `tool/ci_shelf_smoke.sh`, which starts
+`tool/mock_argos_server.dart` and points the demo at it with `ARGOS_BASE_URL`.
+The job needs no network egress and no secret, and asserts all three routes
+plus a live `403 BLOCK` on `<script>`. Pointing the demo at the public gateway
+instead is what made the first real run fail: the per-request blocklist lookup
+waited out the SDK retry budget and exceeded `smoke.sh`'s 5 s curl deadline, so
+`/` was reported as `000` while later requests (circuit open) passed.
+
 ## Test inventory
 
 | File | What it proves |

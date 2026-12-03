@@ -20,6 +20,26 @@ PORT=3000 dart run bin/server.dart
 If no `ARGOS_API_KEY` env var is set, the demo falls back to a hardcoded key —
 **replace it with yours before publishing**.
 
+### Offline run (mock gateway)
+
+The repo ships a mock gateway, so the demo works with no API key and no
+network — this is how CI boots it:
+
+```bash
+# From the repository root
+dart run tool/mock_argos_server.dart --port 18802 &
+ARGOS_BASE_URL=http://127.0.0.1:18802 PORT=8080 dart run todo/bin/server.dart
+```
+
+`tool/ci_shelf_smoke.sh` does the same thing end to end (boot both, smoke the
+three routes, assert a live BLOCK) and is what the `Integration · Shelf demo`
+job runs.
+
+The middleware waits for a blocklist check on every request, so the demo caps
+that wait with `ARGOS_TIMEOUT_MS` (default `2000`) and `ARGOS_MAX_RETRIES`
+(default `0`): an unreachable gateway fails open quickly instead of holding
+requests for the SDK's 30 s × 3 retry budget.
+
 ## What to try
 
 Open [http://localhost:8080](http://localhost:8080) and:
