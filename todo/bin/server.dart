@@ -12,11 +12,19 @@ import 'package:shelf_static/shelf_static.dart';
 
 final _apiKey = Platform.environment['ARGOS_API_KEY'] ?? 'demo-key';
 
+int _envInt(String name, int fallback) =>
+    int.tryParse(Platform.environment[name] ?? '') ?? fallback;
+
 final _argos = ArgosClient(ArgosConfig(
   apiKey: _apiKey,
   baseUrl: Platform.environment['ARGOS_BASE_URL'] ??
       'https://api.argossecops.com',
   autoBlockOnBlock: true,
+  // The middleware awaits the blocklist check on every request, so an
+  // unreachable gateway must fail open in about a second instead of holding
+  // requests for the SDK default of 30 s x 3 retries (per lookup).
+  timeout: Duration(milliseconds: _envInt('ARGOS_TIMEOUT_MS', 2000)),
+  maxRetries: _envInt('ARGOS_MAX_RETRIES', 0),
 ));
 
 // ── In-memory storage ───────────────────────────────────────────────────────
