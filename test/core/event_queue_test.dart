@@ -28,6 +28,12 @@ class _StaticSpecSource implements SpecSource {
   Future<String?> fetch() async => null;
 }
 
+Map<String, dynamic> _event() => {
+      'event': {'type': 'login', 'method': 'POST', 'path': '/login'},
+      'actor': {'ip': '203.0.113.5', 'user_id': 'u1'},
+      'data': <String, dynamic>{},
+    };
+
 void main() {
   group('EventQueueUseCase', () {
     EventQueueUseCase makeQueue(_MemoryTransport t, {int maxSize = 10}) {
@@ -56,8 +62,8 @@ void main() {
     test('enqueues without flushing', () {
       final t = _MemoryTransport();
       final q = makeQueue(t);
-      q.enqueue({'a': 1}, null);
-      q.enqueue({'b': 2}, null);
+      q.enqueue(_event(), null);
+      q.enqueue(_event(), null);
       expect(t.sent, isEmpty);
       q.stop();
     });
@@ -65,9 +71,9 @@ void main() {
     test('drops oldest when maxSize exceeded then flushes the rest', () async {
       final t = _MemoryTransport();
       final q = makeQueue(t, maxSize: 2);
-      q.enqueue({'id': 1}, null);
-      q.enqueue({'id': 2}, null);
-      q.enqueue({'id': 3}, null); // drops id:1
+      q.enqueue(_event(), null);
+      q.enqueue(_event(), null);
+      q.enqueue(_event(), null); // drops the first
       await q.flush();
       final batchReq = t.sent.firstWhere((r) => r.endpoint.contains('/ingest/batch'));
       final events = (batchReq.body as Map)['events'] as List;
@@ -77,7 +83,7 @@ void main() {
     test('single event uses /ingest', () async {
       final t = _MemoryTransport();
       final q = makeQueue(t);
-      q.enqueue({'id': 1}, null);
+      q.enqueue(_event(), null);
       await q.flush();
       expect(t.sent.any((r) => r.endpoint == '/api/v1/ingest'), isTrue);
     });
@@ -85,8 +91,8 @@ void main() {
     test('multiple events use /ingest/batch', () async {
       final t = _MemoryTransport();
       final q = makeQueue(t);
-      q.enqueue({'id': 1}, null);
-      q.enqueue({'id': 2}, null);
+      q.enqueue(_event(), null);
+      q.enqueue(_event(), null);
       await q.flush();
       expect(t.sent.any((r) => r.endpoint == '/api/v1/ingest/batch'), isTrue);
     });

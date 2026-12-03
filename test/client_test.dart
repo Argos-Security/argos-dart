@@ -9,7 +9,15 @@ import 'package:argos_sdk/src/domain/configuration/argos_config.dart';
 import 'package:argos_sdk/src/domain/errors/errors.dart';
 import 'package:argos_sdk/src/domain/models/blocklist_entry.dart';
 
-const _payload = <String, dynamic>{'event': <String, dynamic>{}, 'actor': <String, dynamic>{}, 'data': <String, dynamic>{}};
+const _payload = <String, dynamic>{
+  'event': <String, dynamic>{
+    'type': 'login',
+    'method': 'POST',
+    'path': '/login',
+  },
+  'actor': <String, dynamic>{'ip': '203.0.113.5', 'user_id': 'u1'},
+  'data': <String, dynamic>{},
+};
 
 ArgosClient _makeClient(
   http.Client httpClient, {
