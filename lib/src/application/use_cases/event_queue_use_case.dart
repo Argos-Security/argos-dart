@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 
 import 'ingest_batch_use_case.dart';
 import 'ingest_event_use_case.dart';
@@ -14,7 +15,7 @@ class EventQueueUseCase {
   final IngestEventUseCase _ingest;
   final IngestBatchUseCase _batch;
 
-  final List<_Entry> _queue = [];
+  final Queue<_Entry> _queue = Queue<_Entry>();
   Timer? _timer;
 
   EventQueueUseCase({
@@ -32,7 +33,9 @@ class EventQueueUseCase {
   }
 
   void enqueue(Map<String, dynamic> payload, Map<String, dynamic>? metadata) {
-    if (_queue.length >= maxSize) _queue.removeAt(0);
+    // Queue.removeFirst() is O(1); List.removeAt(0) is O(n) and made every
+    // enqueue O(queueSize) once the queue was full.
+    if (_queue.length >= maxSize) _queue.removeFirst();
     _queue.add((payload: payload, metadata: metadata));
   }
 
