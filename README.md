@@ -1,5 +1,7 @@
 # Argos Security SDK for Dart
 
+[![CI](https://github.com/Argos-Security/argos-dart/actions/workflows/ci.yml/badge.svg)](https://github.com/Argos-Security/argos-dart/actions/workflows/ci.yml)
+
 HTTP monitoring and threat-detection middleware for Dart backend frameworks.
 Every request is sent to the Argos ingestion API for analysis; a `BLOCK`
 verdict is returned to the caller as `403` before the request reaches your
