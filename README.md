@@ -11,17 +11,21 @@ Supports **Shelf · Dart Frog · Conduit · Alfred · Serverpod · Appwrite
 Functions · Firebase Functions** (the last one is experimental because Dart
 Firebase Functions are still beta).
 
-> Supabase Edge Functions run on Deno, not Dart — use the TypeScript SDK.
+> Supabase Edge Functions run on Deno, not Dart; use the TypeScript SDK.
 
 ---
 
 ## Install
 
+```bash
+dart pub add argos_sdk
+```
+
+Or add it to `pubspec.yaml`:
+
 ```yaml
 dependencies:
-  argos_sdk:
-    git:
-      url: https://github.com/Argos-Security/argos-dart
+  argos_sdk: ^1.0.0
 ```
 
 Add the framework package you use (`shelf`, `dart_frog`, `conduit`, `alfred`,
