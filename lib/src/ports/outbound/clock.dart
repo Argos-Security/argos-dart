@@ -3,7 +3,7 @@ abstract class Clock {
   DateTime now();
 }
 
-/// Default [Clock] — wraps `DateTime.now()`.
+/// Default [Clock] - wraps `DateTime.now()`.
 class SystemClock implements Clock {
   const SystemClock();
   @override

@@ -1,4 +1,4 @@
-/// Raw transport response — bytes + status only. The application layer
+/// Raw transport response - bytes + status only. The application layer
 /// is responsible for deserializing into typed models.
 class TransportResponse {
   final int statusCode;

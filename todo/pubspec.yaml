@@ -1,5 +1,5 @@
 name: argos_dart_todo
-description: Argos Dart SDK demo — Shelf-based Todo app with security middleware.
+description: Argos Dart SDK demo - Shelf-based Todo app with security middleware.
 version: 1.0.0
 publish_to: none
 

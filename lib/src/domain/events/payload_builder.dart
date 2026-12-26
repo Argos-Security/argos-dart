@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 /// Constructs the `{payload, metadata}` packet that every framework
-/// middleware ships to `/api/v1/ingest`. Pure — does not call HTTP.
+/// middleware ships to `/api/v1/ingest`. Pure - does not call HTTP.
 Map<String, dynamic> buildPacket({
   required String method,
   required String path,

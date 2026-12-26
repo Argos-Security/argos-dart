@@ -3,7 +3,7 @@
 /// tests can pass a static string.
 abstract class SpecSource {
   /// Fetch the raw OpenAPI document. Implementations should return `null`
-  /// (rather than throw) when the document is unavailable — callers will
+  /// (rather than throw) when the document is unavailable - callers will
   /// treat the validator as inactive.
   Future<String?> fetch();
 }

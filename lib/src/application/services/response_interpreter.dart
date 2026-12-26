@@ -8,7 +8,7 @@ import '../../ports/outbound/transport_response.dart';
 /// (verdict-bearing 403 on /ingest, retry-after, …) in one place.
 class ResponseInterpreter {
   /// Interpret a response from an ingest-style endpoint. A 403 here is the
-  /// ML engine's BLOCK verdict — surface it as a parsed JSON map with
+  /// ML engine's BLOCK verdict - surface it as a parsed JSON map with
   /// `signal=BLOCK` so the caller treats it like a normal verdict response.
   static Map<String, dynamic> interpretIngest(TransportResponse res) {
     if (res.isSuccess) return _parse(res.body);
@@ -33,7 +33,7 @@ class ResponseInterpreter {
   }
 
   /// Interpret a response from a non-ingest endpoint. 403 here means
-  /// "access denied" (not a verdict) — throw.
+  /// "access denied" (not a verdict) - throw.
   static Map<String, dynamic> interpret(TransportResponse res) {
     if (res.isSuccess) return _parse(res.body);
 

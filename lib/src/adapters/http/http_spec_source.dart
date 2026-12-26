@@ -4,7 +4,7 @@ import '../../ports/outbound/argos_transport.dart';
 import '../../ports/outbound/spec_source.dart';
 import '../../ports/outbound/transport_request.dart';
 
-/// Default [SpecSource] — fetches the OpenAPI document from
+/// Default [SpecSource] - fetches the OpenAPI document from
 /// `GET /api/v1/spec` via [ArgosTransport].
 class HttpSpecSource implements SpecSource {
   final ArgosTransport _transport;

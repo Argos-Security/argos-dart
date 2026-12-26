@@ -1,4 +1,4 @@
-# Serverpod — per-endpoint session guard
+# Serverpod - per-endpoint session guard
 
 Serverpod uses an RPC-based architecture, not HTTP middleware. The Argos SDK
 provides `argosCheckSession()` and `argosGuard()` helpers that you call at

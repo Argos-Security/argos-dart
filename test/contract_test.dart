@@ -118,7 +118,7 @@ ArgosClient _client(http.Client client) => ArgosClient(
     );
 
 void main() {
-  group('Contract — headers', () {
+  group('Contract - headers', () {
     test('sends X-API-Key and X-Environment-ID, never Authorization', () async {
       final strict = _StrictIngest();
       final client = _client(strict.client());
@@ -139,7 +139,7 @@ void main() {
     });
   });
 
-  group('Contract — flat event normalisation', () {
+  group('Contract - flat event normalisation', () {
     test('wraps event_type into the v2 event/actor/data shape', () async {
       final strict = _StrictIngest();
       final client = _client(strict.client());
@@ -183,7 +183,7 @@ void main() {
     });
   });
 
-  group('Contract — BLOCK response', () {
+  group('Contract - BLOCK response', () {
     test('surfaces a top-level verdict:BLOCK 403 as a block', () async {
       final strict = _StrictIngest();
       final client = _client(strict.client());
@@ -202,7 +202,7 @@ void main() {
     });
   });
 
-  group('Contract — client-side rejection', () {
+  group('Contract - client-side rejection', () {
     test('rejects a flat event without event_type before sending', () async {
       final strict = _StrictIngest();
       final client = _client(strict.client());

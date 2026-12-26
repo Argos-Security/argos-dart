@@ -1,5 +1,5 @@
 /// Request envelope handed to [ArgosTransport]. Carries everything the
-/// transport needs to issue an HTTP call — I/O-agnostic.
+/// transport needs to issue an HTTP call - I/O-agnostic.
 class TransportRequest {
   final String method;
   final String endpoint;

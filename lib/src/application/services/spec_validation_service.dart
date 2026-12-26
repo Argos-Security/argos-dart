@@ -11,7 +11,7 @@ import '../../ports/outbound/spec_source.dart';
 /// [SpecSource] with the configured TTL) and delegates pure validation to
 /// [OpenApiValidator].
 ///
-/// Fails open — fetch/parse errors yield a `null` validation result that
+/// Fails open - fetch/parse errors yield a `null` validation result that
 /// callers treat as "skipped".
 class SpecValidationService {
   final SpecSource _source;

@@ -16,13 +16,13 @@ dependencies:
   shelf: ^1.4.0
   meta: ^1.10.0
 
-# All framework integrations are optional — add only what you use:
+# All framework integrations are optional - add only what you use:
 #   Shelf (included above)
 #   Dart Frog:  dart_frog: ^1.0.0
 #   Conduit:    conduit: ^4.0.0
 #   Alfred:     alfred: ^2.0.0
 #   Serverpod:  serverpod: ^2.0.0
-#   Appwrite:   (no package needed — uses dynamic typing)
+#   Appwrite:   (no package needed - uses dynamic typing)
 #   Firebase:   firebase_functions: ^0.1.0  (experimental)
 
 dev_dependencies:

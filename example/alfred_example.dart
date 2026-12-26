@@ -36,6 +36,6 @@ void main() async {
   // await app.listen(8080);
   // print('Alfred server listening on port 8080');
 
-  print('Alfred example — add alfred: ^2.0.0 to your pubspec.yaml to run.');
+  print('Alfred example - add alfred: ^2.0.0 to your pubspec.yaml to run.');
   client.close();
 }

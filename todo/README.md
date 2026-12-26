@@ -1,4 +1,4 @@
-# Argos Dart SDK — Todo Demo
+# Argos Dart SDK - Todo Demo
 
 A minimal Shelf-based todo app that demonstrates the **Argos Dart SDK**
 middleware blocking XSS and SQL-injection payloads in real time.
@@ -17,13 +17,13 @@ The server listens on `http://localhost:8080` by default. Override with `PORT`:
 PORT=3000 dart run bin/server.dart
 ```
 
-If no `ARGOS_API_KEY` env var is set, the demo falls back to a hardcoded key —
+If no `ARGOS_API_KEY` env var is set, the demo falls back to a hardcoded key -
 **replace it with yours before publishing**.
 
 ### Offline run (mock gateway)
 
 The repo ships a mock gateway, so the demo works with no API key and no
-network — this is how CI boots it:
+network - this is how CI boots it:
 
 ```bash
 # From the repository root
@@ -47,7 +47,7 @@ Open [http://localhost:8080](http://localhost:8080) and:
 1. **Add a normal todo** like `Buy milk` → saved ✅
 2. **Try to inject XSS**: `<script>alert('xss')</script>` → blocked 🚫
 3. **Try SQL injection**: `'; DROP TABLE users; --` → blocked 🚫
-4. **Refresh the page after a block** — your IP is now in the local cache + dashboard blocklist, so even safe requests are rejected
+4. **Refresh the page after a block** - your IP is now in the local cache + dashboard blocklist, so even safe requests are rejected
 5. **Clear the blocklist** to recover:
 
    ```bash
@@ -79,5 +79,5 @@ content-type: application/json
 | Path | Purpose |
 |---|---|
 | `bin/server.dart` | Shelf server with Argos middleware in sync mode |
-| `public/static/index.html` | Frontend with a text input — try entering XSS payloads |
+| `public/static/index.html` | Frontend with a text input - try entering XSS payloads |
 | `pubspec.yaml` | Depends on `argos_sdk` via local path (`../`) |

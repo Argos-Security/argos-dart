@@ -1,4 +1,4 @@
-// Firebase Cloud Functions (Dart) integration — EXPERIMENTAL.
+// Firebase Cloud Functions (Dart) integration - EXPERIMENTAL.
 // Requires: firebase_functions: ^0.1.0 in your pubspec.yaml (experimental, May 2026).
 //
 // Firebase Dart Functions use Shelf Request/Response types internally.

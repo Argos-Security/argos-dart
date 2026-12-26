@@ -1,5 +1,5 @@
 // Appwrite Cloud Functions integration.
-// No additional package needed — Appwrite passes req/res as dynamic objects.
+// No additional package needed - Appwrite passes req/res as dynamic objects.
 //
 // Appwrite Dart runtime handler signature:
 //   Future start(final req, final res) async

@@ -1,6 +1,6 @@
-# Appwrite Cloud Functions (Dart runtime) — handler wrapper
+# Appwrite Cloud Functions (Dart runtime) - handler wrapper
 
-Appwrite Functions doesn't have a middleware system — the SDK wraps your
+Appwrite Functions doesn't have a middleware system - the SDK wraps your
 function handler instead:
 
 ```dart
@@ -21,7 +21,7 @@ Future _handler(dynamic req, dynamic res) async {
 ```
 
 The `req` and `res` objects are dynamic because they're injected by the
-Appwrite Dart runtime at runtime — there's no compile-time type to import
+Appwrite Dart runtime at runtime - there's no compile-time type to import
 without the Appwrite runtime in your build.
 
 ## To smoke-test against a real Appwrite deployment

@@ -1,12 +1,12 @@
 // Serverpod integration.
 // Requires: serverpod: ^2.0.0 in your pubspec.yaml
 //
-// Serverpod uses an RPC-based architecture — there is no per-request HTTP
+// Serverpod uses an RPC-based architecture - there is no per-request HTTP
 // middleware chain like Shelf/Express. Instead, you guard each endpoint method
 // by calling [argosCheckSession] at the top of the method, OR you wrap calls
 // using [argosGuard].
 //
-// Usage 1 — guard a single endpoint method:
+// Usage 1 - guard a single endpoint method:
 //
 //   class TodoEndpoint extends Endpoint {
 //     final ArgosClient _argos;
@@ -18,7 +18,7 @@
 //     }
 //   }
 //
-// Usage 2 — wrap a handler:
+// Usage 2 - wrap a handler:
 //
 //   Future<List<Todo>> getTodos(Session session) =>
 //       argosGuard(_argos, session, () async => Todo.db.find(session));

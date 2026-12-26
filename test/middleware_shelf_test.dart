@@ -68,7 +68,7 @@ Request _post(String path, String body) => Request(
     );
 
 void main() {
-  group('Shelf middleware — sync mode', () {
+  group('Shelf middleware - sync mode', () {
     late ArgosClient allowClient;
     late ArgosClient blockClient;
     late ArgosClient errorClient;
@@ -152,7 +152,7 @@ void main() {
       client.close();
     });
 
-    test('fails open on Argos error (500) — returns 200', () async {
+    test('fails open on Argos error (500) - returns 200', () async {
       final mw = createShelfMiddleware(errorClient, mode: MiddlewareMode.sync);
       final res = await _call(mw, _get('/api/test'));
       expect(res.statusCode, 200);
@@ -171,7 +171,7 @@ void main() {
     });
   });
 
-  group('Shelf middleware — async mode', () {
+  group('Shelf middleware - async mode', () {
     late ArgosClient client;
 
     setUp(() {

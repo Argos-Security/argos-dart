@@ -1,4 +1,4 @@
-# Dart Frog — `routes/_middleware.dart` wiring
+# Dart Frog - `routes/_middleware.dart` wiring
 
 Dart Frog requires the `dart_frog` CLI to scaffold a project. The middleware
 file you'd add at `routes/_middleware.dart`:

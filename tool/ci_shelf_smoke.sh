@@ -6,8 +6,8 @@
 # Why the mock gateway instead of the real one: the middleware awaits a
 # blocklist lookup on *every* request. Pointed at `https://api.argossecops.com`
 # from a runner with no egress, the first request waits for the SDK's 30 s
-# timeout x 3 retries (x2 lookups) before failing open — far longer than
-# `smoke.sh`'s 5 s curl deadline — so `/` is reported as 000 and the job fails
+# timeout x 3 retries (x2 lookups) before failing open - far longer than
+# `smoke.sh`'s 5 s curl deadline - so `/` is reported as 000 and the job fails
 # while later requests (circuit now open) pass. The mock answers instantly and
 # deterministically: 403 BLOCK for `<script>`, 200 ALLOW otherwise.
 set -euo pipefail
@@ -80,7 +80,7 @@ bash "$ROOT/test-apps/_scripts/block-fresh.sh" "$APP_PORT" "dart/shelf"
 
 # The BLOCK probe only passes if the demo actually reached the mock gateway.
 if ! grep -q "POST /api/v1/ingest" "$MOCK_LOG"; then
-  echo "::error::demo never called the mock gateway — check ARGOS_BASE_URL wiring"
+  echo "::error::demo never called the mock gateway - check ARGOS_BASE_URL wiring"
   exit 1
 fi
 echo "== demo <-> mock gateway wiring verified"

@@ -1,7 +1,7 @@
 import 'dart:math';
 import '../configuration/argos_config.dart';
 
-/// Computes the delay before retry attempt N. Pure — no I/O, no sleeping.
+/// Computes the delay before retry attempt N. Pure - no I/O, no sleeping.
 class RetryCalculator {
   final RetryStrategy strategy;
   final Duration baseDelay;

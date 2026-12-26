@@ -6,7 +6,7 @@ abstract class Diagnostics {
   void error(String message);
 }
 
-/// Default [Diagnostics] — writes to stdout with `[Argos-SDK]` prefix.
+/// Default [Diagnostics] - writes to stdout with `[Argos-SDK]` prefix.
 class StdoutDiagnostics implements Diagnostics {
   const StdoutDiagnostics();
   @override

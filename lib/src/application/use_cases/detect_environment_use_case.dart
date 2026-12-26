@@ -4,7 +4,7 @@ import '../../ports/outbound/transport_request.dart';
 import '../services/response_interpreter.dart';
 
 /// Best-effort env_id detection via `GET /api/v1/me`. Mirrors the Go
-/// reference SDK behaviour — host apps should not need to call this
+/// reference SDK behaviour - host apps should not need to call this
 /// manually because [ArgosClient] fires it at construction.
 class DetectEnvironmentUseCase {
   final ArgosTransport _transport;

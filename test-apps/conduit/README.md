@@ -1,4 +1,4 @@
-# Conduit — `ApplicationChannel` wiring
+# Conduit - `ApplicationChannel` wiring
 
 Conduit (formerly Aqueduct) has a heavyweight project structure (`channel.dart`,
 `config.yaml`, ORM scaffolding). The wiring goes into your

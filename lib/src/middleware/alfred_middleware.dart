@@ -12,7 +12,7 @@
 // ─── Why this file is shaped this way ────────────────────────────────────
 // Alfred exposes dart:io's HttpRequest directly. Its body stream can only
 // be consumed once. The middleware must consume the body to ship it to
-// Argos for analysis — which would leave the route handler with an empty
+// Argos for analysis - which would leave the route handler with an empty
 // stream.
 //
 // We solve that by buffering the body in an `Expando` keyed by the
@@ -39,7 +39,7 @@ final Expando<String> _bodyCache = Expando<String>('argos.alfred.body');
 /// (e.g. `includeBody: false`, GET requests, or no body was sent).
 ///
 /// This is the only safe way for an Alfred handler to read the body when
-/// the Argos middleware is in front of it — calling `utf8.decoder.bind(req)`
+/// the Argos middleware is in front of it - calling `utf8.decoder.bind(req)`
 /// directly would yield an empty string because the middleware already
 /// drained the stream.
 String? argosBody(HttpRequest req) => _bodyCache[req];
@@ -107,7 +107,7 @@ FutureOr<dynamic> Function(HttpRequest req, HttpResponse res) createAlfredMiddle
         }
         _setVerdictHeaders(res, event.verdict, event.blockReason);
       } catch (_) {
-        // Fail open — never let an Argos error break the host app.
+        // Fail open - never let an Argos error break the host app.
       }
     } else {
       client.queueEvent(payload, metadata);
@@ -119,7 +119,7 @@ FutureOr<dynamic> Function(HttpRequest req, HttpResponse res) createAlfredMiddle
 }
 
 // ────────────────────────────────────────────────────────────────────────
-// Helpers — pure framework-shaping, no business logic.
+// Helpers - pure framework-shaping, no business logic.
 // ────────────────────────────────────────────────────────────────────────
 
 String _extractClientIp(HttpRequest req) {

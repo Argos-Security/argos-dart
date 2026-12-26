@@ -39,7 +39,7 @@ void main() {
 
     test('does not record success on non-2xx (caller responsibility)', () {
       final cb = CircuitBreaker(threshold: 2, timeout: const Duration(seconds: 60));
-      // Simulate 5xx — caller should NOT call recordSuccess
+      // Simulate 5xx - caller should NOT call recordSuccess
       cb.recordFailure();
       cb.recordFailure();
       expect(cb.isOpen, isTrue);

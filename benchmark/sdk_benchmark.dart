@@ -95,10 +95,10 @@ Future<void> _time(String label, int iterations, Future<void> Function(int) body
 }
 
 Future<void> main() async {
-  print('Argos Dart SDK — in-process micro-benchmarks');
+  print('Argos Dart SDK - in-process micro-benchmarks');
   print('Dart ${Platform.version.split(' ').first}  |  iterations per case: $_iterations\n');
 
-  // 1. Blocklist cache hit — the "cheap blocklist check" fast path.
+  // 1. Blocklist cache hit - the "cheap blocklist check" fast path.
   final cache = BlocklistCache(ttl: const Duration(seconds: 60));
   for (var i = 0; i < 1000; i++) {
     cache.set('ip:10.0.0.$i', true, 'bench');
@@ -110,7 +110,7 @@ Future<void> main() async {
       '${cacheNs.toStringAsFixed(1).padLeft(10)} ns/op  '
       '${(1e9 / cacheNs).toStringAsFixed(0).padLeft(12)} ops/s');
 
-  // 2. Packet construction — runs on every request in every middleware.
+  // 2. Packet construction - runs on every request in every middleware.
   final packetNs = _nsPerOp(_iterations ~/ 2, () {
     buildPacket(
       method: 'POST',

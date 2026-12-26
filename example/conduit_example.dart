@@ -17,7 +17,7 @@ void main() async {
   );
   final client = ArgosClient(config);
 
-  // With Conduit — in your ApplicationChannel:
+  // With Conduit - in your ApplicationChannel:
   //
   // class MyChannel extends ApplicationChannel {
   //   late ArgosConduitMiddleware _argosMiddleware;
@@ -52,6 +52,6 @@ void main() async {
   //   }
   // }
 
-  print('Conduit example — add conduit: ^4.0.0 to your pubspec.yaml to run.');
+  print('Conduit example - add conduit: ^4.0.0 to your pubspec.yaml to run.');
   client.close();
 }

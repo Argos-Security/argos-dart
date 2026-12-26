@@ -5,14 +5,14 @@
 ///   • ports/         interfaces (inbound + outbound)
 ///   • application/   use cases composing the ports
 ///   • adapters/      concrete outbound port implementations (http/…)
-///   • composition/   ArgosClient — wires everything together
+///   • composition/   ArgosClient - wires everything together
 library;
 
 // ── Composition root + inbound port ──────────────────────────────────────
 export 'src/composition/argos_client.dart';
 export 'src/ports/inbound/argos_client.dart' show IArgosClient;
 
-// ── Domain — public types ────────────────────────────────────────────────
+// ── Domain - public types ────────────────────────────────────────────────
 export 'src/domain/configuration/argos_config.dart';
 export 'src/domain/errors/errors.dart';
 export 'src/domain/models/event.dart';

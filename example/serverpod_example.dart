@@ -16,7 +16,7 @@ void main() async {
     autoBlockOnBlock: true,
   ));
 
-  // With Serverpod — guard each endpoint method:
+  // With Serverpod - guard each endpoint method:
   //
   // class TodoEndpoint extends Endpoint {
   //   final ArgosClient _argos = client;
@@ -35,10 +35,10 @@ void main() async {
   //   }
   // }
   //
-  // On BLOCK verdict, both functions throw ArgosBlockedException —
+  // On BLOCK verdict, both functions throw ArgosBlockedException -
   // Serverpod will surface this as an error to the calling client.
 
   // ignore: avoid_print
-  print('Serverpod example — add serverpod: ^2.0.0 to your pubspec.yaml to run.');
+  print('Serverpod example - add serverpod: ^2.0.0 to your pubspec.yaml to run.');
   client.close();
 }

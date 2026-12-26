@@ -15,7 +15,7 @@ lib/
                    (response interpreter, OpenAPI validation)
     adapters/      concrete outbound adapters (package:http transport,
                    OpenAPI spec source)
-    composition/   ArgosClient — wires the graph, exposes the facade
+    composition/   ArgosClient - wires the graph, exposes the facade
     middleware/    framework driving adapters (Shelf, Dart Frog, Conduit,
                    Alfred, Serverpod, Appwrite, Firebase)
 ```
@@ -39,12 +39,12 @@ lib/
    posts it to the dashboard blocklist.
 8. `ALLOW` continues to the handler, adding `x-argos-verdict`.
 
-Failures (timeouts, 5xx, bad JSON) are swallowed by the middleware — it fails
+Failures (timeouts, 5xx, bad JSON) are swallowed by the middleware - it fails
 open, so Argos cannot take the host app down.
 
 ## The ingestion contract
 
-The real service (evidence in `/home/sifr/Workspaces/argos/CONTRACT.md`) binds
+The real service binds
 `{payload, metadata}`, requires `X-API-Key` and `X-Environment-ID`, and parses:
 
 ```
