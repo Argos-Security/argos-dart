@@ -30,4 +30,4 @@ dev_dependencies:
   mockito: ^5.4.0
   build_runner: ^2.4.0
   shelf_test_handler: ^2.0.0
-  lints: ^3.0.0
+  lints: ">=3.0.0 <7.0.0"
